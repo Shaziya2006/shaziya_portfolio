@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaziya Banu K | Portfolio</title>
+<meta name="description" content="Portfolio of Shaziya Banu K, B.Tech CSE student at REVA University, Bengaluru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1A2B; --slate:#1B2A41; --slate-2:#2B3D58;
+  --paper:#F6F7F9; --card:#FFFFFF; --ink:#111B2B; --muted:#4A5A72;
+  --line:#D9DEE6; --cyan:#62E0E8; --blue:#1F4FD8;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.7;color:var(--ink);background:var(--paper)}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:1px solid var(--slate-2)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:16px}
+nav .brand{font-family:var(--display);font-weight:700;color:#fff;text-decoration:none}
+nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+nav ul a{font-family:var(--display);font-weight:500;font-size:.95rem;color:#C9D4E5;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav ul a:hover{color:#fff;border-color:var(--cyan)}
+
+/* hero */
+header.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--slate) 100%);color:#fff;padding:88px 0 96px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,8vw,5.5rem);line-height:1;letter-spacing:-.03em;max-width:12ch}
+.hero .tagline{font-family:var(--display);font-weight:500;font-size:clamp(1.1rem,2.4vw,1.45rem);line-height:1.4;color:var(--cyan);margin-top:24px;max-width:34ch}
+.hero .loc{margin-top:16px;color:#B8C5DA;font-size:1rem}
+.hero .about{margin-top:40px;padding-left:20px;border-left:3px solid var(--cyan);max-width:62ch;color:#E3EAF5}
+.hero .cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:700;font-size:.95rem;text-decoration:none;padding:12px 20px;border-radius:6px;display:inline-block}
+.btn.primary{background:var(--cyan);color:var(--navy)}
+.btn.ghost{border:1.5px solid #6F82A1;color:#fff}
+.btn:hover{filter:brightness(1.1)}
+
+/* sections */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;line-height:1.15;margin-bottom:8px}
+.lede{color:var(--muted);margin-bottom:36px;max-width:60ch}
+
+/* coursework */
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.repo{display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:4px;padding:20px;text-decoration:none;color:inherit}
+.repo:hover{border-top-color:var(--navy);box-shadow:0 6px 18px rgba(14,26,43,.12)}
+.repo h3{font-family:var(--display);font-size:1.1rem;line-height:1.3;margin-bottom:6px}
+.repo p{font-size:.95rem;color:var(--muted);line-height:1.5}
+.repo .go{font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--blue)}
+
+/* projects */
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;padding:32px 0;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:2px solid var(--ink)}
+.project h3{font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.25}
+.project .sub{color:var(--muted);font-size:.95rem;margin-top:4px}
+.project p+p{margin-top:12px}
+.project ul{margin:12px 0 0 20px}
+.project li{margin-top:4px}
+
+/* education */
+.timeline{list-style:none;border-left:3px solid var(--slate-2);margin-left:6px}
+.timeline li{position:relative;padding:0 0 28px 28px}
+.timeline li::before{content:"";position:absolute;left:-10px;top:8px;width:17px;height:17px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}
+.timeline li:first-child::before{background:var(--blue)}
+.timeline h3{font-family:var(--display);font-size:1.15rem}
+.timeline .yr{font-family:var(--display);font-weight:500;color:var(--muted);font-size:.95rem}
+.skills{margin-top:48px;display:grid;gap:24px}
+.skills h3{font-family:var(--display);font-size:1rem;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.pills li{font-family:var(--display);font-weight:500;font-size:.9rem;background:var(--navy);color:#fff;padding:6px 14px;border-radius:999px}
+.pills.alt li{background:#E3E9F4;color:var(--navy)}
+.pills.alt2 li{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+
+/* footer */
+footer{background:var(--navy);color:#fff;padding:64px 0 40px}
+footer h2{color:#fff}
+footer p.lede{color:#B8C5DA;margin-bottom:24px}
+footer .links{display:flex;flex-wrap:wrap;gap:12px}
+footer .links a{font-family:var(--display);font-weight:500;color:#fff;text-decoration:none;border:1.5px solid #6F82A1;border-radius:6px;padding:10px 18px}
+footer .links a:hover{border-color:var(--cyan);color:var(--cyan)}
+footer small{display:block;margin-top:40px;color:#8FA1BD}
+
+@media (max-width:760px){
+  header.hero{padding:56px 0 64px}
+  .project{grid-template-columns:1fr;gap:12px}
+  nav ul{gap:14px}
+  nav .brand{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Shaziya Banu K</a>
+    <ul>
+      <li><a href="#coursework">Coursework</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Shaziya Banu K</h1>
+    <p class="tagline">Building Digital Solutions, AI-Powered Experiences, and Innovative Technology Projects.</p>
+    <p class="loc">Bengaluru, Karnataka</p>
+    <p class="about">I'm a 3rd-semester B.Tech Computer Science and Engineering student at REVA University.  I'm interested in full stack development, cybersecurity, AI, and
+  emerging technologies. I enjoy learning new concepts, working on technical
+  projects, and turning ideas into practical solutions. 
+  I'm continuously working on strengthening my technical skills and growing
+  as a developer.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="coursework">
+  <div class="wrap">
+    <h2>Coursework &amp; GitHub repositories</h2>
+    <p class="lede">Repositories from my coursework and practice. Each card opens the repository on GitHub.</p>
+    <div class="repos">
+      <a class="repo" href="https://github.com/Shaziya2006/activity-6-collaborative-coding.git" target="_blank" rel="noopener">
+        <div><h3>Collaborative Coding</h3><p>activity-6-collaborative-coding</p></div>
+        <span class="go">Open on GitHub</span>
+      </a>
+      <a class="repo" href="https://github.com/Shaziya2006/shaziya-banu-dev.git" target="_blank" rel="noopener">
+        <div><h3>Developer Repository</h3><p>shaziya-banu-dev</p></div>
+        <span class="go">Open on GitHub</span>
+      </a>
+      <a class="repo" href="https://github.com/Shaziya2006/leetcode-solutions.git" target="_blank" rel="noopener">
+        <div><h3>LeetCode Solutions</h3><p>leetcode-solutions</p></div>
+        <span class="go">Open on GitHub</span>
+      </a>
+      <a class="repo" href="https://github.com/Shaziya2006/HackerRank-3rdSem-Portfolio.git" target="_blank" rel="noopener">
+        <div><h3>HackerRank Portfolio</h3><p>HackerRank-3rdSem-Portfolio</p></div>
+        <span class="go">Open on GitHub</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Featured projects</h2>
+    <p class="lede">Projects built around real problems, each described by what it is designed to do.</p>
+
+    <article class="project">
+      <div>
+        <h3>RapidReach</h3>
+        <p class="sub">Innovation and Entrepreneurship course</p>
+      </div>
+      <div>
+        <p>What if the nearest help could reach someone in an emergency before an ambulance gets through traffic? RapidReach explores a hyperlocal emergency response system that connects people in distress with nearby, available help in real time.</p>
+        <p>Traffic, limited ambulance availability, and dispatch delays slow emergency response, while trained volunteers and nearby residents have no coordinated way to be mobilized. The project taught me to identify a genuine problem, understand user needs, and design a scalable solution.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>VANI</h3>
+        <p class="sub">Voice Driven Smart Living</p>
+      </div>
+      <div>
+        <p>VANI is a voice-controlled smart home solution designed to make everyday living more convenient, accessible, and efficient through seamless home automation.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>AI Assistance for Astronauts</h3>
+        <p class="sub">AI for space missions</p>
+      </div>
+      <div>
+        <p>An AI system designed to support astronauts during space missions in high-stakes environments. It provides:</p>
+        <ul>
+          <li>Real-time equipment diagnostics</li>
+          <li>Procedural checklist guidance</li>
+          <li>Anomaly alerts</li>
+          <li>Rapid decision support</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education &amp; skills</h2>
+    <p class="lede">Where I've studied and what I work with.</p>
+    <ol class="timeline">
+      <li><h3>REVA University</h3><span class="yr">2025 – Present</span></li>
+      <li><h3>Sindhi PU College</h3><span class="yr">2022 – 2024</span></li>
+      <li><h3>SVN English High School</h3><span class="yr">2022</span></li>
+    </ol>
+
+    <div class="skills">
+      <div>
+        <h3>Programming &amp; web</h3>
+        <ul class="pills">
+          <li>Full stack web development</li>
+          <li>python</li>
+          <li>java</li>
+          <li>c</li>
+          <li>sql</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools &amp; platforms</h3>
+        <ul class="pills alt">
+          <li>GitHub</li>
+          <li>LeetCode</li>
+          <li>canva</li>
+          <li>vs code</li>
+          <li>claude</li>
+          <li>gemini</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Core areas</h3>
+        <ul class="pills alt2">
+          <li>Artificial intelligence</li>
+          <li>Prompt engineering</li>
+          <li>IoT systems</li>
+          <li>Innovation and entrepreneurship</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lede"> Reach out through any of these.</p>
+    <div class="links">
+      <a href="mailto:shaziyabanu5365@gmail.com">shaziyabanu5365@gmail.com</a>
+      <a href="https://github.com/Shaziya2006" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/shaziya-banu-k" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <small>Shaziya Banu K, Bengaluru, Karnataka</small>
+  </div>
+</footer>
+
+</body>
+</html>
